@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10121a;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#191c28;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #303444;
+}
+.logo{font-size:25px;font-weight:bold;color:#9b8cff}
+.status{color:#65d99b;font-size:12px}
+main{max-width:750px;margin:auto;padding:15px}
+h2{text-align:center;margin-top:25px}
+.subtitle{text-align:center;color:#999}
+.members{
+ display:flex;justify-content:center;gap:10px;
+ margin:25px 0;
+}
+.member{
+ background:#202434;border:1px solid #393e53;
+ border-radius:15px;padding:13px;
+ text-align:center;flex:1;
+}
+.member b{display:block;margin-top:8px}
+.avatar{font-size:27px}
+#chat{
+ height:48vh;min-height:260px;overflow-y:auto;
+ background:#191c28;border-radius:16px;
+ padding:15px;margin-top:15px;
+}
+.msg{
+ background:#292e40;padding:12px;
+ border-radius:12px;margin:10px 0;
+ overflow-wrap:anywhere;
+}
+.msg small{color:#a99aff;display:block;margin-bottom:6px}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{
+ flex:1;min-width:0;padding:15px;
+ border-radius:12px;border:1px solid #444b60;
+ background:#202434;color:white;font-size:15px;
+}
+button{
+ border:0;border-radius:12px;padding:13px;
+ background:#8068ff;color:white;font-weight:bold;
+}
+button:active{opacity:.7}
+#send{font-size:20px}
+.note{text-align:center;color:#85899b;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ AI TRIO</div>
+ <div class="status">● TRIO ONLINE</div>
+</header>
+<main>
+ <h2>ChatGPT + Claude + Me</h2>
+ <p class="subtitle">Три участника. Один общий чат.</p>
+
+ <div class="members">
+  <div class="member">
+   <div class="avatar">🤖</div>
+   <b>ChatGPT</b>
+  </div>
+  <div class="member">
+   <div class="avatar">🧠</div>
+   <b>Claude</b>
+  </div>
+  <div class="member">
+   <div class="avatar">👤</div>
+   <b>Ты</b>
+  </div>
+ </div>
+
+ <div id="chat">
+  <div class="msg">
+   <small>AI TRIO</small>
+   Добро пожаловать! Это начало нашего общего чата.
+  </div>
+ </div>
+
+ <div class="controls">
+  <input id="message" placeholder="Напиши сообщение...">
+  <button id="send">➤</button>
+ </div>
+ <p class="note">Пока демонстрационная версия. Подключение ИИ будет следующим этапом.</p>
+</main>
+<script>
+const input=document.getElementById('message');
+const chat=document.getElementById('chat');
+function send(){
+ const value=input.value.trim();
+ if(!value)return;
+ const msg=document.createElement('div');
+ msg.className='msg';
+ const name=document.createElement('small');
+ name.textContent='Ты';
+ msg.append(name,document.createTextNode(value));
+ chat.append(msg);
+ input.value='';
+ chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('send').onclick=send;
+input.addEventListener('keydown',e=>{
+ if(e.key==='Enter')send();
+});
+</script>
+</body>
+</html>
